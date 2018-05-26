@@ -53,11 +53,13 @@ Specifies the methods to handle documents within an Azure Search service index. 
 | Task<T> GetByKeyAsync<T>(string indexName, string key, IEnumerable<string> selectedFields = null) | Gets an existing document / certain fields of the document if selected Fields contains list of desired fields to be fetched in the provided index in the configured Azure Search service. |
 | Task<IEnumerable<T>> SearchDocuments<T>(string indexName, string searchParameters, string filter = null, string scoringProfile = null)| Searches for documents in the provided index in the configured Azure Search service via the provided Search Query and optionally : Scoring Profile & Search filter. |
 
+**_The DocumentService & IndexService inherit from AzureSearchService and chains their constructors to the base class (AzureSearchService) to pass on the incoming IAzureSearchConfiguration object._**
 
-## Consistency Level
-Library Provides Specifying Consistency Level at
-* Client Level: Using **_CosmosDbConfig_**
-* Request Level: With help of ConsistencyLevel property in **_CosmosDbOptions_**
+## IAzureSearchConfiguration
+This interface is defined to get the values for the following properties to initialize **_AzureSearchClient_** & also to enable the consumer to obtain and initialize these configurations from any configuration provider.
+* **_AdminKey_**: The admin key for Azure Search Service
+* **_QueryKey_**: Level: The query key for Azure Search Service
+* **_ServiceName_**: Level: The name of the Azure Search Service
 
 ## Test Project
 The Project CosmosTableStore is a console application that has reference implementation of using library. The project
