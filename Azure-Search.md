@@ -61,6 +61,17 @@ This interface is defined to get the values for the following properties to init
 * **_QueryKey_**: Level: The query key for Azure Search Service
 * **_ServiceName_**: Level: The name of the Azure Search Service
 
+### DocumentEntity
+Specifies the document schema to initialize the Azure Search index with & further use the same contract to communicate with Azure Search service. Following are the properties for the sample document entity class.
+
+| Method                                                                                         | Description   |
+| --------------------------------------------------------------------------------------------   |---------------|
+| string Id                                                                                      | The mandatory primary key of the document. Marked as **_IsFilterable_** to enable it to be used in filters. |
+| string Type                                                                                    | The type of the document. Marked as **_IsSearchable_** **_IsFilterable_** **_IsSortable_** **_IsFacetable_** & **_IsRetrievable_** to enable it to be used for searching, filtering, sorting, faceting & retrieving the same. |
+| DateTimeOffset? PublishedDate                                                                  | The published date of the document. Marked as **_IsFilterable_** **_IsSortable_** **_IsFacetable_** & **_IsRetrievable_** to enable it to be used for filtering, sorting, faceting & retrieving the same. |
+| string Title                                                                                   | Title of the document. Marked as **_IsSearchable_** **_IsFilterable_** **_IsSortable_** **_IsFacetable_** & **_IsRetrievable_** to enable it to be used for searching, filtering, sorting, faceting & retrieving the same.|
+| string[] AdditionalProperties                                                                  | Additional custom properties for a given document. Marked as **_IsSearchable_** **_IsFilterable_** **_IsFacetable_** & **_IsRetrievable_** to enable it to be used for searching, filtering, faceting & retrieving the same. |
+
 ## Test Project
 The Project CosmosTableStore is a console application that has reference implementation of using library. The project
 Provides approach of defining custom table entity. **_CustomerEntity_** is defined that inherits from **_Microsoft.Azure.CosmosDB.Table.TableEntity_**
