@@ -50,8 +50,8 @@ Specifies the methods to handle documents within an Azure Search service index. 
 | Task<bool> DeleteAsync<T>(string indexName, Dictionary<string, string> documents)              | Deletes an existing document in the provided index in the configured Azure Search service. |
 | Task<bool> UpdateAsync<T>(string indexName, IEnumerable<T> documents)                          | Updates an existing document in the provided index in the configured Azure Search service. |
 | Task<bool> UpsertAsync<T>(string indexName, IEnumerable<T> documents)                          | Upserts a document in the provided index in the configured Azure Search service. |
-| Task<T> GetByKeyAsync<T>(string indexName, string key, IEnumerable<string> selectedFields = null)                                  | Gets an existing document / certain fields of the document if selected Fields contains list of desired fields to be fetched in the provided index in the configured Azure Search service. |
-| Task<IEnumerable<T>> SearchDocuments<T>(string indexName, string searchParameters, string filter = null, string scoringProfile = null)                                  
+| Task<T> GetByKeyAsync<T>(string indexName, string key, IEnumerable<string> selectedFields = null) |                                 | Gets an existing document / certain fields of the document if selected Fields contains list of desired fields to be fetched in the provided index in the configured Azure Search service. |
+| Task<IEnumerable<T>> SearchDocuments<T>(string indexName, string searchParameters, string filter = null, string scoringProfile = null) |                                 
 | Searches for documents in the provided index in the configured Azure Search service via the provided Search Query and optionally : Scoring Profile & Search filter. |
 
 
