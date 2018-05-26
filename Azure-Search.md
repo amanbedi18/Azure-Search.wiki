@@ -73,8 +73,22 @@ Specifies the document schema to initialize the Azure Search index with & furthe
 | string[] AdditionalProperties                                                                  | Additional custom properties for a given document. Marked as **_IsSearchable_** **_IsFilterable_** **_IsFacetable_** & **_IsRetrievable_** to enable it to be used for searching, filtering, faceting & retrieving the same. |
 
 ## Test Project
-The Project CosmosTableStore is a console application that has reference implementation of using library. The project
-Provides approach of defining custom table entity. **_CustomerEntity_** is defined that inherits from **_Microsoft.Azure.CosmosDB.Table.TableEntity_**
-* Creates **_CosmosDbContext_** using provided **_CosmosDbConfig_** (ensure to replace the **_ConnectionString_** & **_TableName_** properties to actual values in object initializer)
-* Invokes Insert/Insert in batch/Update/Upsert/Retrieve entities by various options/Delete entity Operations from cosmos Db Tables by initializing **_TableStorageRepository_** by the **_CosmosDbContext_** & calling the implemented methods.
-* Implementation to retrieve range of Table Entities using **_TableQuery_** & **_ContinuationToken_**
+The Project **_AzureSearch_** is a console application that has reference implementation of using the **_AzureSearchServices_** library. The project uses the **_DocumentEntity_** defined in **_AzureSearchServices_** project as reference document contract for defining index schema and interacting with Azure Search Service. 
+
+It also provides with an approach to define **_AzureSearchConfiguration_** (which implements **_IAzureSearchConfiguration_** interface) to initialize the requisite properties of **_IAzureSearchConfiguration_** interface & initialize the **_DocumentService_** / **_IndexService_** with the provided configuration to **_IAzureSearchConfiguration_**. This ensures that valid **_SearchServiceClient_** is initialized from the provided **_IAzureSearchConfiguration_** which is loosely bound to **_AzureSearchService_**.
+
+**_Ensure to replace "{Search Service Admin Key}", "{Search Service Query Key}" & "{Search Service Name}" with actual values of Azure Search service admin key, query key & service name respectively._**
+
+The **_AzureSearch_** console application demonstrates the following:
+* Creates **_AzureSearchConfiguration_** using provided configuration.
+* Initializes the **_DocumentService_** & **_IndexService_** with the configured **_AzureSearchConfiguration_**.
+* Checks if an index with the name **_"documents"_** already exist in the configured Azure Search Service.
+* Creates a new index with the name **_"documents"_** using the **_DocumentEntity_** in the configured Azure Search Service.
+* Gets index definition for the index with the name **_"documents"_** from the configured Azure Search Service & displays the details.
+* Populates the index with the name **_"documents"_** with a batch of **_DocumentEntity_** documents in the configured Azure Search Service.
+* Deletes documents from the index with the matching Id values and key name from the configured Azure Search Service.
+* Updates documents in the index with the matching Id value with updated properties in **_DocumentEntity_** instance from the configured Azure Search Service.
+* Upserts documents in the index with provided batch of **_DocumentEntity_** documents in the configured Azure Search Service.
+* Gets document by given key (Id) in the index, selecting only the **_Title_** & **_Type_** properties from the fetched **_DocumentEntity_** document in the configured Azure Search Service.
+* Searches for documents in the index by given search query & displays the fetched documents from the configured Azure Search Service.
+* Deletes the index with the name **_"documents"_** from the configured Azure Search Service.
